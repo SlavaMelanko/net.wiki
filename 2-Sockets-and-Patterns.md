@@ -37,3 +37,14 @@ rules to write happy multithreading code with zmq
 - create one zmq context at the start of your process, and pass that to all threads that you want to connect via _inproc_ sockets
 - do not share zmq sockets between threads, they are not threadsafe
 - do not use or close sockets except in the thread that created them
+
+# high-water mark
+zmq uses the concept of hwm (high-water mark) to define the capacity of its internal pipes
+
+in zmq v3.x hwm is set to 1,000 by default
+
+when your socket reaches its hwm, it will either block or drop data depending on the socket type
+
+pub and router sockets will drop data if they reach their hwm, while others will block
+
+lastly, the hwms are not exact (the real buffer size may be much lower, as little as half)
