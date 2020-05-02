@@ -38,7 +38,7 @@ rules to write happy multithreading code with zmq
 - do not share zmq sockets between threads, they are not threadsafe
 - do not use or close sockets except in the thread that created them
 
-# high-water mark
+## high-water mark
 zmq uses the concept of hwm (high-water mark) to define the capacity of its internal pipes
 
 in zmq v3.x hwm is set to 1,000 by default
